@@ -167,6 +167,36 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 **Quick check afterwards:** open any code file in `nvim`, put the cursor on a function call and press `⌘B` (definition) and `⌥⌘B` (implementation).
 
+### Linux: Ghostty keybindings
+
+Ghostty's Linux defaults grab keys this config needs: `Alt+1`–`Alt+9` (switch Ghostty tab — blocks `Alt+1` explorer, `Alt+4` terminal) and `Shift+Home`/`Shift+End` (scroll the scrollback — blocks selecting to line start/end). Release them in `~/.config/ghostty/config.ghostty`:
+
+```
+# Alt+N: Neovim panels (Alt+1 explorer, Alt+4 terminal), not Ghostty tabs
+keybind = alt+1=unbind
+keybind = alt+2=unbind
+keybind = alt+3=unbind
+keybind = alt+4=unbind
+keybind = alt+5=unbind
+keybind = alt+6=unbind
+keybind = alt+7=unbind
+keybind = alt+8=unbind
+keybind = alt+9=unbind
+keybind = alt+digit_1=unbind
+keybind = alt+digit_2=unbind
+keybind = alt+digit_3=unbind
+keybind = alt+digit_4=unbind
+keybind = alt+digit_5=unbind
+keybind = alt+digit_6=unbind
+keybind = alt+digit_7=unbind
+keybind = alt+digit_8=unbind
+# Shift+Home/End select to line start/end in Neovim (Ghostty binds them to scrollback)
+keybind = shift+home=unbind
+keybind = shift+end=unbind
+```
+
+Validate with `ghostty +validate-config`, then reload: `Ctrl+Shift+,`, or close **every** Ghostty window and reopen. All windows share one process, so opening a new window does not pick up the change. `ghostty +list-keybinds` shows what's active.
+
 ## Updating
 
 ```bash
