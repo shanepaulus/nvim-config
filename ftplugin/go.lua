@@ -35,7 +35,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.buf.code_action({ context = { only = { "refactor.extract" } }, apply = true })
     end
     map("<leader>gv", extract, "Extract variable")
-    map("<leader>gv", extract, "Extract variable", "v")
-    map("<leader>gf", extract, "Extract function", "v")
+    map("<leader>gv", extract, "Extract variable", "x")
+    map("<leader>gf", extract, "Extract function", "x")
   end,
 })

@@ -20,6 +20,54 @@ autocmd("VimResized", {
   end,
 })
 
+-- Shift+arrows/Home/End from insert mode start Select mode, so typing replaces
+-- the selection and the end is exclusive (IDE-style). From normal mode they
+-- keep starting a regular Visual selection.
+local select_mode = augroup("insert_select_mode", { clear = true })
+autocmd("InsertEnter", {
+  group = select_mode,
+  callback = function()
+    vim.o.selectmode = "key"
+    vim.o.selection = "exclusive"
+  end,
+})
+autocmd("ModeChanged", {
+  group = select_mode,
+  pattern = "*:n",
+  callback = function()
+    vim.o.selectmode = ""
+    vim.o.selection = "inclusive"
+  end,
+})
+
+-- Coming back to a file window (e.g. from the terminal) resumes insert mode
+-- if that's where you left it.
+local resume_insert = augroup("resume_insert", { clear = true })
+autocmd("WinLeave", {
+  group = resume_insert,
+  callback = function()
+    if vim.bo.buftype == "" then
+      vim.w.resume_insert = vim.fn.mode() == "i"
+    end
+  end,
+})
+autocmd("WinEnter", {
+  group = resume_insert,
+  callback = function()
+    if vim.bo.buftype == "" and vim.w.resume_insert then
+      vim.w.resume_insert = false
+      -- Scheduled: when coming from a terminal, terminal mode only ends after
+      -- WinEnter and would cancel an immediate startinsert.
+      local win = vim.api.nvim_get_current_win()
+      vim.schedule(function()
+        if vim.api.nvim_get_current_win() == win and vim.bo.buftype == "" then
+          vim.cmd("startinsert")
+        end
+      end)
+    end
+  end,
+})
+
 -- Restore cursor to last position when opening a file
 autocmd("BufReadPost", {
   group = augroup("last_cursor_pos", { clear = true }),

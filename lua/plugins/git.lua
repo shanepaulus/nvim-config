@@ -31,8 +31,8 @@ return {
         map("n", "[h", gs.prev_hunk, "Prev hunk")
 
         -- Stage / reset / undo
-        map({ "n", "v" }, "<leader>gs",  gs.stage_hunk,    "Stage hunk")
-        map({ "n", "v" }, "<leader>gr",  gs.reset_hunk,    "Reset hunk")
+        map({ "n", "x" }, "<leader>gs",  gs.stage_hunk,    "Stage hunk")
+        map({ "n", "x" }, "<leader>gr",  gs.reset_hunk,    "Reset hunk")
         map("n",          "<leader>gS",  gs.stage_buffer,  "Stage buffer")
         map("n",          "<leader>gu",  gs.undo_stage_hunk, "Undo stage hunk")
         map("n",          "<leader>gR",  gs.reset_buffer,  "Reset buffer")

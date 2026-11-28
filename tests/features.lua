@@ -202,7 +202,8 @@ local function run()
     eq(results.visual_indent, "      foo|      bar", "visual Tab")
   end)
 
-  check("Shift+arrows select text in normal and insert mode", function()
+  -- Insert-mode Shift selection (Select mode) is covered by tests/insert_mode.lua.
+  check("Shift+arrows select text in normal mode", function()
     local prev = vim.api.nvim_get_current_buf()
     local b = vim.api.nvim_create_buf(false, true)
     vim.api.nvim_set_current_buf(b)
@@ -218,31 +219,18 @@ local function run()
     local results = {
       normal = selected("<S-Right><S-Right>"),
       normal_down = selected("<S-Down>"),
-      insert = selected("i<S-Right><S-Right><S-Right>"),
       shrink = selected("<S-Right><S-Right><S-Left>"),
     }
     vim.api.nvim_buf_set_lines(b, 0, -1, false, { "key: value" })
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
     vim.api.nvim_feedkeys(vim.keycode("<S-Right><S-Right><C-c>"), "mx", false)
     results.copied = vim.fn.getreg("+")
-    local function after_insert_select(keys)
-      vim.api.nvim_buf_set_lines(b, 0, -1, false, { "key: value" })
-      vim.api.nvim_win_set_cursor(0, { 1, 0 })
-      vim.api.nvim_feedkeys(vim.keycode("i<S-Right><S-Right><S-Right>" .. keys
-        .. "<Cmd>lua _G.shift_sel_mode = vim.fn.mode()<CR><Esc>"), "mx", false)
-      return _G.shift_sel_mode .. ":" .. vim.api.nvim_buf_get_lines(b, 0, -1, false)[1] .. ":" .. vim.fn.getreg("+")
-    end
-    results.insert_copy = after_insert_select("<C-c>")
-    results.insert_cut = after_insert_select("<C-x>")
     vim.api.nvim_set_current_buf(prev)
     vim.api.nvim_buf_delete(b, { force = true })
     eq(results.normal, "v:key", "normal Shift+Right")
     eq(results.normal_down, "v:key: value|n", "normal Shift+Down")
-    eq(results.insert, "v:key:", "insert Shift+Right")
     eq(results.shrink, "v:ke", "Shift+Left shrinks")
     eq(results.copied, "key", "Ctrl+C copies selection")
-    eq(results.insert_copy, "i:key: value:key:", "Ctrl+C from insert selection stays in insert")
-    eq(results.insert_cut, "i: value:key:", "Ctrl+X cuts and stays in insert")
   end)
 
   -- dropbar attaches on its own autocmds; give it a moment

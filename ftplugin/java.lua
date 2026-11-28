@@ -348,9 +348,9 @@ local config = {
 
     -- Extract refactorings (no direct IntelliJ equivalent, via <leader>j)
     map("<leader>jv", jdtls.extract_variable, "Extract variable")
-    map("<leader>jv", jdtls.extract_variable, "Extract variable", "v")
+    map("<leader>jv", jdtls.extract_variable, "Extract variable", "x")
     map("<leader>jm", jdtls.extract_method,   "Extract method")
-    map("<leader>jm", jdtls.extract_method,   "Extract method", "v")
+    map("<leader>jm", jdtls.extract_method,   "Extract method", "x")
     map("<leader>jc", jdtls.extract_constant, "Extract constant")
 
     -- Test running (requires vscode-java-test bundle — currently disabled,

@@ -36,7 +36,8 @@ return {
       insert_mappings  = true,
       terminal_mappings = true,
       persist_size     = true,
-      persist_mode     = true,
+      -- false: always resume typing on return, even if you left via Esc Esc
+      persist_mode     = false,
       direction        = "horizontal",
       close_on_exit    = true,
       shell            = vim.o.shell,

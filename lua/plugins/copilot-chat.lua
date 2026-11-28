@@ -24,11 +24,11 @@ return {
     opts = {},
     keys = {
       { "<leader>ch", "<cmd>CopilotChatToggle<cr>",  desc = "Copilot Chat: Toggle" },
-      { "<leader>ch", "<cmd>CopilotChatToggle<cr>",  mode = "v", desc = "Copilot Chat: Toggle" },
-      { "<leader>ce", "<cmd>CopilotChatExplain<cr>", mode = { "n", "v" }, desc = "Copilot Chat: Explain" },
-      { "<leader>ct", "<cmd>CopilotChatTests<cr>",   mode = { "n", "v" }, desc = "Copilot Chat: Tests" },
-      { "<leader>cx", "<cmd>CopilotChatFix<cr>",     mode = { "n", "v" }, desc = "Copilot Chat: Fix" },
-      { "<leader>cr", "<cmd>CopilotChatReview<cr>",  mode = { "n", "v" }, desc = "Copilot Chat: Review" },
+      { "<leader>ch", "<cmd>CopilotChatToggle<cr>",  mode = "x", desc = "Copilot Chat: Toggle" },
+      { "<leader>ce", "<cmd>CopilotChatExplain<cr>", mode = { "n", "x" }, desc = "Copilot Chat: Explain" },
+      { "<leader>ct", "<cmd>CopilotChatTests<cr>",   mode = { "n", "x" }, desc = "Copilot Chat: Tests" },
+      { "<leader>cx", "<cmd>CopilotChatFix<cr>",     mode = { "n", "x" }, desc = "Copilot Chat: Fix" },
+      { "<leader>cr", "<cmd>CopilotChatReview<cr>",  mode = { "n", "x" }, desc = "Copilot Chat: Review" },
     },
   },
 }

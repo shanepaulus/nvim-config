@@ -143,6 +143,9 @@ keybind = super+left_bracket=unbind
 keybind = super+right_bracket=unbind
 keybind = super+physical:one=unbind
 keybind = super+digit_1=unbind
+# Shift+Home/End select to line start/end in Neovim (Ghostty binds them to scrollback)
+keybind = shift+home=unbind
+keybind = shift+end=unbind
 ```
 
 Then validate it and **fully quit Ghostty (⌘Q)** and reopen it (new windows alone don't reload the Option-as-Alt setting):
@@ -229,8 +232,8 @@ Pressing `<leader>` and pausing also pops up which-key with the next available k
 | `Ctrl+Shift+D` | Delete line |
 | `Ctrl+/` | Toggle comment |
 | `Ctrl+A` | Select all |
-| `Shift+Arrows` | Select text (Normal or Insert mode); plain arrows end the selection |
-| `Ctrl+C` (visual) | Copy to clipboard |
+| `Shift+Arrows` / `Shift+Home/End` | Select text; plain arrows end the selection. From Insert mode typing replaces the selection (needs the Ghostty `shift+home/end` unbind) |
+| `Ctrl+C` | Copy selection to clipboard; no selection: copy the line (works in Insert mode) |
 | `Ctrl+X` (visual) | Cut to clipboard |
 | `Ctrl+V` | Paste from clipboard |
 | `Ctrl+Q` | Close buffer |
@@ -289,7 +292,7 @@ their number in the gutter.
 | Key | Action |
 |-----|--------|
 | `Alt+1` | Toggle file explorer (neo-tree) |
-| `Alt+4` | Toggle terminal panel (opens at the bottom, remembers last tab) |
+| `Alt+4` | Toggle terminal panel (opens at the bottom, remembers last tab). Switching back to the terminal resumes typing; back to a file resumes Insert mode if you left it there |
 | `<N>Alt+4` | Jump to/create terminal tab N (type the digit first in Normal mode, e.g. `2` then `Alt+4`) |
 
 ### Git Workflow (IntelliJ-style)
@@ -434,6 +437,9 @@ keybind = super+left_bracket=unbind
 keybind = super+right_bracket=unbind
 keybind = super+physical:one=unbind
 keybind = super+digit_1=unbind
+# Shift+Home/End select to line start/end in Neovim (Ghostty binds them to scrollback)
+keybind = shift+home=unbind
+keybind = shift+end=unbind
 ```
 
 Check the exact defaults on your Ghostty version with `ghostty +list-keybinds --default` — any ⌘ chord left unbound passes through to Neovim automatically. `⌘C`/`⌘V` need no unbinding: Ghostty's copy only fires when a terminal selection exists, and its paste works in Neovim via bracketed paste.
