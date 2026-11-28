@@ -276,8 +276,11 @@ local config = {
           "java.util.Objects.requireNonNull",
           "java.util.Objects.requireNonNullElse",
         },
+        -- No "com.sun.*": it hid public JDK APIs such as
+        -- com.sun.net.httpserver.HttpServer from completion and auto-import.
+        -- JDK internals live in unexported packages, so jdtls never offers them.
         filteredTypes = {
-          "com.sun.*", "io.micrometer.shaded.*",
+          "io.micrometer.shaded.*",
           "java.awt.*", "jdk.*", "sun.*",
         },
         -- "off": Enter leaves the cursor inside the parens in insert mode.
