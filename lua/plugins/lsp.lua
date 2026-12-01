@@ -178,16 +178,27 @@ return {
             path_display = { "tail" },
             fname_width = 32,
             trim_text   = true,
+            -- The global "%.class$" ignore (meant for file search) would drop
+            -- every JDK result: their jdt:// URIs end in "Thread.class".
+            file_ignore_patterns = {},
             layout_config = {
               width  = math.min(110, vim.o.columns - 4),
               height = math.min(#items + 4, 16),
             },
           })
+          local quickfix_entry = make_entry.gen_from_quickfix(opts)
           pickers.new(opts, {
             prompt_title = string.format("%s (%d)", title, #items),
             finder = finders.new_table({
               results     = items,
-              entry_maker = make_entry.gen_from_quickfix(opts),
+              entry_maker = function(item)
+                local entry = quickfix_entry(item)
+                if item.virtual then
+                  entry.display = item.text
+                  entry.ordinal = item.text
+                end
+                return entry
+              end,
             }),
             sorter = conf.generic_sorter(opts),
             push_cursor_on_edit   = true,
@@ -199,9 +210,69 @@ return {
       local goto_definition = function()
         vim.lsp.buf.definition({ on_list = goto_or_pick("Choose Definition") })
       end
-      local goto_implementation = function()
-        vim.lsp.buf.implementation({ on_list = goto_or_pick("Choose Implementation") })
+
+      -- Results inside JDK/library classes come back from jdtls as virtual
+      -- jdt:// URIs. vim.lsp.util.locations_to_items() bufload()s every
+      -- non-file:// location just to read its preview line, and each load is a
+      -- blocking class-file request to jdtls: implementations of Runnable.run
+      -- (~330 JDK classes) froze Neovim for 150s, its usages for 60s. Virtual
+      -- locations are listed by the class name in their URI instead, so only
+      -- the one picked is ever opened.
+      local function virtual_item(loc)
+        local uri   = loc.uri or loc.targetUri
+        local start = (loc.range or loc.targetSelectionRange).start
+        -- jdt://contents/...%3Cjava.lang%28Thread.class -> java.lang.Thread
+        local pkg, class = uri:match("%%3C([^%%]+)%%28([^/]+)%.class$")
+        return {
+          filename = uri,
+          lnum     = start.line + 1,
+          col      = start.character + 1,
+          text     = pkg and (pkg .. "." .. class) or uri,
+          virtual  = true,
+        }
       end
+
+      local function list_locations(method, title, extra_params)
+        return function()
+          local win = vim.api.nvim_get_current_win()
+          local params = function(client)
+            local p = vim.lsp.util.make_position_params(win, client.offset_encoding)
+            return vim.tbl_extend("force", p, extra_params or {})
+          end
+          vim.lsp.buf_request_all(0, method, params, function(results)
+            local items, virtual = {}, {}
+            for client_id, res in pairs(results) do
+              local client = vim.lsp.get_client_by_id(client_id)
+              local locations = res.result or {}
+              if not vim.islist(locations) then
+                locations = { locations }
+              end
+              local files = {}
+              for _, loc in ipairs(locations) do
+                if (loc.uri or loc.targetUri):sub(1, 5) == "file:" then
+                  table.insert(files, loc)
+                else
+                  table.insert(virtual, virtual_item(loc))
+                end
+              end
+              if client then
+                vim.list_extend(items, vim.lsp.util.locations_to_items(files, client.offset_encoding))
+              end
+            end
+            vim.list_extend(items, virtual) -- project files first, then JDK/libraries
+            if #items == 0 then
+              vim.notify("No " .. title:lower() .. " found", vim.log.levels.INFO)
+              return
+            end
+            goto_or_pick("Choose " .. title)({ items = items })
+          end)
+        end
+      end
+
+      local goto_implementation = list_locations("textDocument/implementation", "Implementation")
+      local find_usages = list_locations("textDocument/references", "Usages", {
+        context = { includeDeclaration = true },
+      })
 
       -- Shared keymaps for EVERY LSP buffer, via LspAttach rather than a shared
       -- on_attach. vim.lsp.config("*", { on_attach = ... }) is the LOWEST-priority
@@ -226,7 +297,7 @@ return {
           map("<C-b>",   goto_definition,                         "Go to definition (Ctrl+B)", "i")
           map("<C-A-b>", goto_implementation,                     "Go to implementation (Ctrl+Alt+B)")
           map("<C-A-b>", goto_implementation,                     "Go to implementation (Ctrl+Alt+B)", "i")
-          map("<A-F7>",  tb.lsp_references,                       "Find usages (Alt+F7)")
+          map("<A-F7>",  find_usages,                             "Find usages (Alt+F7)")
           map("<C-A-h>",   tb.lsp_incoming_calls,                 "Call hierarchy: callers (Ctrl+Alt+H)")
           map("<C-A-S-h>", tb.lsp_outgoing_calls,                 "Call hierarchy: callees (Ctrl+Alt+Shift+H)")
           map("<C-S-i>", vim.lsp.buf.hover,                       "Hover documentation (Ctrl+Shift+I)")
