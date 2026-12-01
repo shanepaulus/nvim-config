@@ -39,6 +39,16 @@ local function get_java_home()
     end
   end
 
+  -- Fast path: follow `java` on PATH through its symlinks (Linux:
+  -- /usr/bin/java -> /usr/lib/jvm/<jdk>/bin/java). The JVM spawn below costs
+  -- ~340ms and this file runs for every Java buffer opened, including each
+  -- Ctrl+B jump into a JDK class.
+  local java_bin = vim.uv.fs_realpath(vim.fn.exepath("java"))
+  local linked_home = java_bin and resolve_jdk(vim.fn.fnamemodify(java_bin, ":h:h"))
+  if linked_home then
+    return linked_home
+  end
+
   if vim.fn.executable("java") == 1 then
     local result = vim.fn.system("java -XshowSettings:all -version 2>&1")
     local home = result:match("java%.home%s*=%s*(.-)%s*\n")
