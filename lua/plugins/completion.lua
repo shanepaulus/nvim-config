@@ -165,6 +165,22 @@ return {
         group = "CmpRoslynRequery",
         callback = cs_cancel,
       })
+
+      -- Java: open completion right after `catch (`. jdtls already ranks the
+      -- exceptions thrown inside the try block first there, but `(` is not a
+      -- completion trigger character, so the menu never opened on its own.
+      vim.api.nvim_create_autocmd("TextChangedI", {
+        group = vim.api.nvim_create_augroup("CmpJavaCatch", { clear = true }),
+        callback = function()
+          if vim.bo.filetype ~= "java" then
+            return
+          end
+          local col = vim.api.nvim_win_get_cursor(0)[2]
+          if vim.api.nvim_get_current_line():sub(1, col):match("catch%s*%($") then
+            cmp.complete()
+          end
+        end,
+      })
     end,
   },
 }
