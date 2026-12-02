@@ -456,5 +456,22 @@ return {
   },
 
   -- nvim-jdtls installed here (Mason downloads it); configured in ftplugin/java.lua
-  { "mfussenegger/nvim-jdtls", ft = "java" },
+  {
+    "mfussenegger/nvim-jdtls",
+    ft = "java",
+    config = function()
+      -- Generate constructor in a subclass first asks which super constructor(s)
+      -- to call; finishing with none picked silently cancelled, so the field
+      -- list never showed. Use the first one (the no-arg one when it exists).
+      local ui = require("jdtls.ui")
+      local pick_many = ui.pick_many
+      ui.pick_many = function(items, prompt, ...)
+        local picked = pick_many(items, prompt, ...)
+        if #picked == 0 and prompt:match("^Include super class constructor") then
+          return { items[1] }
+        end
+        return picked
+      end
+    end,
+  },
 }
