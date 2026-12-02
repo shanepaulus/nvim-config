@@ -93,6 +93,50 @@ autocmd("FileType", {
   end,
 })
 
+-- The file explorer never fills the screen (IntelliJ keeps an editor area).
+-- Closing the last editor window any way except :q opens a new one next to
+-- the tree; :q from the last editor window closes the tree too, so nvim quits.
+local function is_tree(win)
+  return vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "neo-tree"
+end
+local function split_wins(pred)
+  return vim.tbl_filter(function(w)
+    return vim.api.nvim_win_get_config(w).relative == "" and pred(w)
+  end, vim.api.nvim_tabpage_list_wins(0))
+end
+local function is_editor(win) return not is_tree(win) end
+
+local explorer_width = augroup("explorer_width", { clear = true })
+autocmd("QuitPre", {
+  group = explorer_width,
+  callback = function()
+    local cur = vim.api.nvim_get_current_win()
+    local editors = split_wins(is_editor)
+    if #editors == 1 and editors[1] == cur then
+      for _, w in ipairs(split_wins(is_tree)) do vim.api.nvim_win_close(w, false) end
+    end
+  end,
+})
+autocmd("WinClosed", {
+  group = explorer_width,
+  callback = function()
+    -- The closing window still counts until the event finishes, so check
+    -- afterwards; remember the tree's width before it grows to fill the gap.
+    local tree = split_wins(is_tree)[1]
+    if not tree then return end
+    local width = vim.api.nvim_win_get_width(tree)
+    vim.schedule(function()
+      local trees = split_wins(is_tree)
+      if #trees == 0 or #split_wins(is_editor) > 0 then return end
+      local bufs = vim.fn.getbufinfo({ buflisted = 1 })
+      table.sort(bufs, function(a, b) return a.lastused > b.lastused end)
+      local buf = bufs[1] and bufs[1].bufnr or vim.api.nvim_create_buf(true, false)
+      vim.api.nvim_open_win(buf, true, { split = "right", win = trees[1] })
+      vim.api.nvim_win_set_width(trees[1], width)
+    end)
+  end,
+})
+
 -- Auto-create parent directories when saving a new file to a non-existent path
 autocmd("BufWritePre", {
   group = augroup("auto_create_dir", { clear = true }),
