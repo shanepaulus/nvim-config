@@ -57,6 +57,10 @@ return {
           ["<C-k>"]     = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert }),
           ["<C-Space>"] = cmp.mapping.complete(),
           ["<C-e>"]     = cmp.mapping.abort(),
+          -- Esc: close the menu and keep typing (IntelliJ); Esc again leaves insert
+          ["<Esc>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then cmp.abort() else fallback() end
+          end, { "i" }),
           -- Tab: accept selected item or expand snippet (IntelliJ Tab-to-complete)
           ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
