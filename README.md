@@ -402,8 +402,6 @@ The terminal panel opens as a horizontal split at the bottom of the window, with
 | `<leader>ca` | Claude: add current file (Visual: add selection) |
 | `<leader>cf` | Claude: focus |
 | `<leader>cy` / `<leader>cn` | Claude: accept / reject diff |
-| `<leader>ch` | Copilot Chat: toggle |
-| `<leader>ce` / `<leader>cx` / `<leader>cr` / `<leader>ct` | Copilot Chat: explain / fix / review / tests |
 
 ### File Explorer (neo-tree, when focused)
 
