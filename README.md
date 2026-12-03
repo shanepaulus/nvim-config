@@ -208,7 +208,13 @@ cd ~/.config/nvim && git pull
 
 # Update Mason-managed LSP servers/tools
 :MasonUpdate
+
+# Check nothing broke (restart Neovim first)
+./tests/run.sh
 ```
+
+If a test fails, `:Lazy restore` rolls every plugin back to `lazy-lock.json`. If all pass, commit
+`lazy-lock.json` so the working set is recorded.
 
 ## Key Bindings
 
