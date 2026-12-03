@@ -298,6 +298,7 @@ Pressing `<leader>` and pausing also pops up which-key with the next available k
 | `Ctrl+Alt+L` | Format file |
 | `Ctrl+Space` / `Backspace` | Extend / shrink selection by syntax node |
 | `<leader>uu` | Local History: undo tree of every change, survives restarts. `j`/`k` previews, `Ctrl+L` back to the file, `Ctrl+S` keeps that version |
+| `<leader>uc` | Switch theme with live preview: arrows preview, type to filter, `Enter` keeps it for this session, `Esc` reverts (see [Themes](#themes)) |
 | `Shift+Alt+Enter/Up/Down/Left/Right` | Cycle alternatives (true↔false, &&↔\|\|, etc.) |
 
 ### Multi-cursor
