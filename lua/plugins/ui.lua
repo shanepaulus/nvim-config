@@ -174,8 +174,10 @@ return {
     opts = {
       stiffness = 0.8,
       trailing_stiffness = 0.6,
-      stiffness_insert_mode = 0.7,
-      trailing_stiffness_insert_mode = 0.7,
+      -- Typing: softer, so the one-column glide per keystroke is visible
+      -- (at 0.7 it finished before you could see it). IntelliJ glides it too.
+      stiffness_insert_mode = 0.5,
+      trailing_stiffness_insert_mode = 0.5,
       damping = 0.95,
       damping_insert_mode = 0.95,
       distance_stop_animating = 0.5,
