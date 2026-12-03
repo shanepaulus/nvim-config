@@ -141,9 +141,9 @@ return {
       -- client are merged by vim.lsp.buf.* and de-duplicated here, since e.g.
       -- .vue buffers have both vue_ls and ts_ls answering with the same location
       -- (which would otherwise show a "choice" of two identical entries).
-      -- telescope.builtin.lsp_implementations is not used: on the pinned 0.1.x
-      -- branch it requests each client separately (two pickers with two
-      -- servers) and calls LSP util functions deprecated in Neovim 0.12.
+      -- (Originally chosen over telescope.builtin.lsp_implementations because
+      -- telescope 0.1.x requested each client separately and called LSP util
+      -- functions deprecated in Neovim 0.12. Telescope is now on v0.2.x.)
       local function goto_or_pick(title)
         return function(list)
           local items, seen = {}, {}
@@ -375,6 +375,33 @@ return {
         settings = {
           css = { validate = true },
         },
+      })
+
+      -- Upstream falls back to any .git root (for Tailwind v4, which needs no
+      -- tailwind.config.*), starting an extra node server in every git repo.
+      -- Keep its root detection, but only start when the root actually uses
+      -- Tailwind: a tailwind/postcss config, or a dependency mentioning it.
+      local function uses_tailwind(dir)
+        if #vim.fn.glob(dir .. "/tailwind.config.*", false, true) > 0
+          or #vim.fn.glob(dir .. "/postcss.config.*", false, true) > 0 then
+          return true
+        end
+        for _, name in ipairs({ "package.json", "mix.lock", "Gemfile.lock" }) do
+          local path = dir .. "/" .. name
+          if vim.fn.filereadable(path) == 1
+            and table.concat(vim.fn.readfile(path), "\n"):find("tailwind", 1, true) then
+            return true
+          end
+        end
+        return false
+      end
+      local tailwind_root = vim.lsp.config.tailwindcss.root_dir
+      vim.lsp.config("tailwindcss", {
+        root_dir = function(bufnr, on_dir)
+          tailwind_root(bufnr, function(dir)
+            if dir and uses_tailwind(dir) then on_dir(dir) end
+          end)
+        end,
       })
 
       -- ts_ls must also attach to .vue files: vue_ls runs in hybrid mode and
