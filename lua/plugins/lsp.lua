@@ -368,6 +368,15 @@ return {
         },
       })
 
+      -- The html server validates <style> blocks using the `css` settings
+      -- section. With none configured, nvim answers null and validation
+      -- crashes ("reading 'validProperties'"), dropping CSS diagnostics.
+      vim.lsp.config("html", {
+        settings = {
+          css = { validate = true },
+        },
+      })
+
       -- ts_ls must also attach to .vue files: vue_ls runs in hybrid mode and
       -- forwards TS requests (imports, types, etc.) to whichever ts_ls/vtsls
       -- client is attached to the same buffer.
