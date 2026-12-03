@@ -62,7 +62,7 @@ end
 return {
   {
     "nvim-telescope/telescope.nvim",
-    branch = "0.1.x",
+    version = "^0.2.0", -- 0.1.x calls nvim-treesitter master APIs removed on main
     dependencies = {
       "nvim-lua/plenary.nvim",
       {
