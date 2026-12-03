@@ -20,6 +20,10 @@ local keys = {
     mode = { "n", "i", "t" }, desc = "Search in project (Ctrl+Shift+F)" },
   { "<C-f>", "<cmd>Telescope live_grep<cr>",
     mode = { "n", "i", "t" }, desc = "Search in project (Ctrl+F, terminals that swallow Shift)" },
+  -- Try themes with live preview (Enter applies for this session only;
+  -- the default stays shane_paulus, set in lua/plugins/ui.lua)
+  { "<leader>uc", "<cmd>Telescope colorscheme enable_preview=true<cr>",
+    desc = "Try a theme (live preview)" },
   -- IntelliJ: Ctrl+E → Recent files
   { "<C-e>", "<cmd>Telescope oldfiles<cr>",
     mode = { "n", "i", "t" }, desc = "Recent files (Ctrl+E)" },

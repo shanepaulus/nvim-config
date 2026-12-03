@@ -57,35 +57,16 @@ return {
     },
   },
 
-  -- Status line with custom Shane Paulus palette
+  -- Status line (follows the active colorscheme)
   {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = function()
-      local sp = {
-        normal   = { a = { fg = "#222222", bg = "#a7ec21", gui = "bold" },
-                     b = { fg = "#cfbfad", bg = "#3C3F41" },
-                     c = { fg = "#cfbfad", bg = "#26292B" } },
-        insert   = { a = { fg = "#222222", bg = "#20c9fb", gui = "bold" },
-                     b = { fg = "#cfbfad", bg = "#3C3F41" },
-                     c = { fg = "#cfbfad", bg = "#26292B" } },
-        visual   = { a = { fg = "#222222", bg = "#c48cff", gui = "bold" },
-                     b = { fg = "#cfbfad", bg = "#3C3F41" },
-                     c = { fg = "#cfbfad", bg = "#26292B" } },
-        replace  = { a = { fg = "#222222", bg = "#ff007f", gui = "bold" },
-                     b = { fg = "#cfbfad", bg = "#3C3F41" },
-                     c = { fg = "#cfbfad", bg = "#26292B" } },
-        command  = { a = { fg = "#222222", bg = "#f7c070", gui = "bold" },
-                     b = { fg = "#cfbfad", bg = "#3C3F41" },
-                     c = { fg = "#cfbfad", bg = "#26292B" } },
-        inactive = { a = { fg = "#808080", bg = "#26292B" },
-                     b = { fg = "#808080", bg = "#26292B" },
-                     c = { fg = "#808080", bg = "#26292B" } },
-      }
       return {
         options = {
-          theme = sp,
+          -- shane_paulus palette: lua/lualine/themes/shane_paulus.lua
+          theme = "auto",
           globalstatus = true,
           disabled_filetypes = { statusline = { "dashboard", "alpha", "starter" } },
           component_separators = "|",

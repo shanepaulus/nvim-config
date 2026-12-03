@@ -132,6 +132,14 @@ font-family = JetBrains Mono
 font-size = 13
 font-thicken = true
 
+# Colors: make the theme look as vivid and crisp as on Linux.
+# macOS color-manages hex colors as sRGB, which mutes neon themes like
+# shane_paulus; display-p3 maps them onto the Mac's wider gamut instead.
+window-colorspace = display-p3
+# macOS defaults to "native" blending, which darkens the edges of colored
+# text on dark backgrounds; Linux's default avoids that.
+alpha-blending = linear-corrected
+
 # Release Ghostty defaults that collide with the IntelliJ-style maps:
 # new split, close surface, select all, search selection (⌘E), prev/next split, goto tab 1 (⌘1).
 # Ghostty rejects trailing comments on a line, so keep comments on their own lines.
@@ -196,6 +204,18 @@ keybind = shift+end=unbind
 ```
 
 Validate with `ghostty +validate-config`, then reload: `Ctrl+Shift+,`, or close **every** Ghostty window and reopen. All windows share one process, so opening a new window does not pick up the change. `ghostty +list-keybinds` shows what's active.
+
+## Themes
+
+The default is `shane_paulus` (converted from the IntelliJ theme). Press `<leader>uc` (Space u c)
+to try others with live preview: arrows preview, Enter applies for this session, Esc reverts.
+Installed extras (each loads only when picked): `monokai-pro-*`, `cyberdream`, `tokyonight-*`,
+`catppuccin-*`, `kanagawa-*`, `rose-pine-*`. The statusline follows the active theme.
+
+To make one permanent, change `vim.cmd.colorscheme("shane_paulus")` in `lua/plugins/ui.lua`.
+
+Colors look duller on the Mac than on Linux? Add the `window-colorspace` and `alpha-blending`
+lines from the Mac Ghostty config above, then fully quit Ghostty (⌘Q) and reopen it.
 
 ## Updating
 
@@ -459,6 +479,14 @@ macos-option-as-alt = true
 font-family = JetBrains Mono
 font-size = 13
 font-thicken = true
+
+# Colors: make the theme look as vivid and crisp as on Linux.
+# macOS color-manages hex colors as sRGB, which mutes neon themes like
+# shane_paulus; display-p3 maps them onto the Mac's wider gamut instead.
+window-colorspace = display-p3
+# macOS defaults to "native" blending, which darkens the edges of colored
+# text on dark backgrounds; Linux's default avoids that.
+alpha-blending = linear-corrected
 
 # Release Ghostty defaults that collide with the IntelliJ-style maps:
 # new split, close surface, select all, search selection (⌘E), prev/next split, goto tab 1 (⌘1).
