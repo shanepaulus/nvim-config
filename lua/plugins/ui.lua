@@ -179,6 +179,13 @@ return {
       damping = 0.95,
       damping_insert_mode = 0.95,
       distance_stop_animating = 0.5,
+      -- Smoothness: redraw at ~140fps instead of 60, and draw sub-cell
+      -- shapes (Ghostty renders legacy computing symbols natively) so the
+      -- insert-mode bar glides between columns instead of stepping.
+      time_interval = 7,
+      legacy_computing_symbols_support = true,
+      legacy_computing_symbols_support_vertical_bars = true,
+      distance_stop_animating_vertical_bar = 0.1,
     },
   },
 }

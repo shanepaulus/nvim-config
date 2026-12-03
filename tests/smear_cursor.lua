@@ -30,4 +30,11 @@ check("animation is snappy (fast, short)", function()
   assert(sc.stiffness_insert_mode >= 0.7, "insert stiffness too low: " .. tostring(sc.stiffness_insert_mode))
 end)
 
+check("renders smoothly while typing (high fps, sub-cell bar)", function()
+  local sc = require("smear_cursor")
+  assert(sc.time_interval <= 8, "time_interval too high: " .. tostring(sc.time_interval))
+  assert(sc.legacy_computing_symbols_support, "legacy computing symbols off (blocky smear)")
+  assert(sc.legacy_computing_symbols_support_vertical_bars, "insert-mode bar renders in whole cells")
+end)
+
 vim.cmd(failed == 0 and "qa!" or "cq")
