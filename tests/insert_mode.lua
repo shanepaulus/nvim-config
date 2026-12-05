@@ -174,6 +174,27 @@ check("editor: returning in normal mode stays in normal mode", function()
   eq(mode(), "n", "mode on return")
 end)
 
+check("errors show while typing, without leaving insert mode", function()
+  reset()
+  input("A")
+  eq(mode(), "i", "typing")
+  lua([[
+    local ns = vim.api.nvim_create_namespace("test_insert_diag")
+    vim.diagnostic.set(ns, 0, { { lnum = 0, col = 0, message = "Unhandled exception", severity = vim.diagnostic.severity.ERROR } })
+  ]])
+  settle()
+  local shown = lua([[
+    for _, m in ipairs(vim.api.nvim_buf_get_extmarks(0, -1, 0, -1, { details = true })) do
+      for _, chunk in ipairs(m[4].virt_text or {}) do
+        if chunk[1]:find("Unhandled exception", 1, true) then return true end
+      end
+    end
+    return false
+  ]])
+  eq(shown, true, "error message shown in insert mode")
+  lua([[vim.diagnostic.reset(vim.api.nvim_create_namespace("test_insert_diag"), 0)]])
+end)
+
 vim.fn.jobstop(child)
 vim.fn.delete(dir, "rf")
 out(failed == 0 and "ALL PASS" or (failed .. " FAILED"))

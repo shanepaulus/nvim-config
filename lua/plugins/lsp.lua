@@ -122,7 +122,7 @@ return {
 
       vim.diagnostic.config({
         virtual_text = { prefix = "●", source = "if_many" },
-        update_in_insert = false,
+        update_in_insert = true, -- IDE-style: errors show while typing (you mostly stay in insert mode)
         underline = true,
         severity_sort = true,
         float = {
