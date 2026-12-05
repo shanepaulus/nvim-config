@@ -20,6 +20,12 @@ return {
         build = "make install_jsregexp",
         dependencies = { "rafamadriz/friendly-snippets" },
         config = function()
+          -- Update snippets while typing, not on InsertLeave (default) or
+          -- TextChanged: Shift+Home/End/arrows leave insert for Select mode,
+          -- which fires both, and an update inside an active snippet fed
+          -- "<Esc>voo<C-G><C-r>_" back as typed text ("oo_v") instead of
+          -- keeping the selection.
+          require("luasnip").config.set_config({ update_events = "TextChangedI" })
           require("luasnip.loaders.from_vscode").lazy_load()
         end,
       },
