@@ -205,6 +205,14 @@ keybind = shift+end=unbind
 
 Validate with `ghostty +validate-config`, then reload: `Ctrl+Shift+,`, or close **every** Ghostty window and reopen. All windows share one process, so opening a new window does not pick up the change. `ghostty +list-keybinds` shows what's active.
 
+### Linux Mint (Cinnamon): free Alt+F7
+
+Cinnamon binds `Alt+F7` to "move window", so Find usages never reaches Neovim. Release it:
+
+```bash
+gsettings set org.cinnamon.desktop.keybindings.wm begin-move "[]"
+```
+
 ## Themes
 
 The default is `shane_paulus` (converted from the IntelliJ theme). Press `<leader>uc` (Space u c)
