@@ -283,7 +283,7 @@ Pressing `<leader>` and pausing also pops up which-key with the next available k
 | `F2` / `Shift+F2` | Next / previous error |
 | `Alt+Home` | Jump into the breadcrumbs bar (letters pick a segment, `j`/`k` + `Enter` to jump). Clicking a segment also works |
 | `]m` / `[m` | Next / previous method (`]]` / `[[` for class) |
-| `Ctrl+H/J/K/L` | Move between split windows |
+| `Ctrl+H/J/K/L` | Move between split windows. `Ctrl+H` also works from inside a terminal (e.g. Claude panel → editor) |
 
 ### Editor
 
@@ -434,6 +434,7 @@ The terminal panel opens as a horizontal split at the bottom of the window, with
 | Key | Action |
 |-----|--------|
 | `<leader>cc` | Claude: toggle (Visual: send selection) |
+| `Alt+C` | Claude: toggle from any mode, including inside the Claude panel |
 | `<leader>ca` | Claude: add current file (Visual: add selection) |
 | `<leader>cf` | Claude: focus |
 | `<leader>cy` / `<leader>cn` | Claude: accept / reject diff |

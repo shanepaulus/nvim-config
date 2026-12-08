@@ -127,6 +127,9 @@ map("n", "<C-k>", "<C-w>k", "Window up")
 
 -- Terminal mode: double-Escape to return to normal mode
 map("t", "<esc><esc>", "<C-\\><C-n>", "Exit terminal mode")
+-- Ctrl+H straight out of a terminal (e.g. the Claude panel on the right) to
+-- the editor. Backspace sends DEL, not ^H, so it still works in the terminal.
+map("t", "<C-h>", "<C-\\><C-n><C-w>h", "Window left (from terminal)")
 
 -- Clear search highlight with Escape in normal mode
 map("n", "<esc>", "<cmd>nohlsearch<cr>", "Clear search highlight")

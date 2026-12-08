@@ -9,6 +9,8 @@ return {
     opts = {},
     keys = {
       { "<leader>cc", "<cmd>ClaudeCode<cr>",           desc = "Claude: Toggle" },
+      -- Works from any mode, incl. inside the Claude panel (Space goes to Claude there)
+      { "<A-c>",      "<cmd>ClaudeCode<cr>",           mode = { "n", "i", "t" }, desc = "Claude: Toggle (Alt+C)" },
       { "<leader>cc", "<cmd>ClaudeCodeSend<cr>",       mode = "x", desc = "Claude: Send selection" },
       { "<leader>cf", "<cmd>ClaudeCodeFocus<cr>",      desc = "Claude: Focus" },
       { "<leader>ca", "<cmd>ClaudeCodeAdd %<cr>",      desc = "Claude: Add current file" },
